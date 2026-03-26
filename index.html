@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<!-- V2: Bold Dark SaaS | AI Website Factory | GitHub→Vercel -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUSH Makeup Studio & Beauty Salon | Strategic Business Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #0ea5e9;
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --text: #f0f0ff;
+            --muted: #8888aa;
+            --border: rgba(255,255,255,0.08);
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-hover: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        /* --- BACKGROUND ORBS --- */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; left: -100px; }
+        .orb-2 { width: 400px; height: 400px; background: #6366f1; top: 40%; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: #a855f7; bottom: -50px; left: 20%; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 100px) scale(1.1); }
+        }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, var(--accent), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(14, 165, 233, 0.6);
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--glass);
+        }
+        .btn-outline:hover { background: var(--glass-hover); border-color: var(--accent); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: 0.3s;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; letter-spacing: -1px; color: var(--text); text-decoration: none; }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .hamburger { display: none; background: none; border: none; color: white; cursor: pointer; }
+
+        /* --- HERO --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 100px; padding-bottom: 50px; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+        .hero-content h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero-tagline { font-size: 1.25rem; color: var(--muted); margin-bottom: 2.5rem; max-width: 600px; }
+        .hero-btns { display: flex; gap: 1rem; margin-bottom: 4rem; }
+        .hero-stats { display: flex; gap: 3rem; }
+        .hero-stat-item h4 { font-size: 2rem; margin-bottom: 0.25rem; }
+        .hero-stat-item p { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+        .hero-img-container { position: relative; border-radius: 30px; overflow: hidden; border: 1px solid var(--border); }
+        .hero-img-container img { width: 100%; height: 600px; object-fit: cover; }
+        .hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, transparent 40%); }
+
+        /* --- SERVICES --- */
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--muted); }
+        .services { padding: 100px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .service-card { padding: 2.5rem; transition: 0.4s; position: relative; overflow: hidden; }
+        .service-card:hover { transform: translateY(-10px); background: var(--glass-hover); border-color: var(--accent); }
+        .service-icon { width: 50px; height: 50px; background: rgba(14, 165, 233, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 1.5rem; }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .service-card p { color: var(--muted); font-size: 0.95rem; }
+
+        /* --- ABOUT --- */
+        .about { padding: 100px 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+        .about-stat-card { padding: 1.5rem; text-align: center; }
+        .about-stat-card i { color: var(--accent); margin-bottom: 0.5rem; display: block; }
+        .about-img { position: relative; padding: 20px; }
+        .about-img img { width: 100%; border-radius: 20px; box-shadow: 0 0 50px rgba(14, 165, 233, 0.2); }
+        .about-img::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 30px; transform: translate(10px, 10px); z-index: -1; }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials { padding: 100px 0; background: rgba(255, 255, 255, 0.01); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .testimonial-card { padding: 2rem; position: relative; }
+        .stars { color: #fbbf24; margin-bottom: 1.5rem; }
+        .testimonial-text { font-style: italic; color: var(--muted); margin-bottom: 1.5rem; }
+        .author { display: flex; align-items: center; gap: 1rem; }
+        .author-info h4 { font-size: 1rem; }
+        .author-info p { font-size: 0.8rem; color: var(--muted); }
+
+        /* --- GALLERY --- */
+        .gallery { padding: 100px 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .gallery-item { border-radius: 20px; overflow: hidden; height: 350px; border: 1px solid var(--border); transition: 0.5s; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover { box-shadow: 0 0 30px rgba(14, 165, 233, 0.3); border-color: var(--accent); }
+
+        /* --- CTA BANNER --- */
+        .cta-banner { padding: 80px 0; margin: 100px 0; }
+        .cta-content { 
+            background: linear-gradient(135deg, #1e293b, #0f172a); 
+            padding: 5rem; text-align: center; border-radius: 40px; 
+            border: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .cta-content h2 { font-size: 3rem; margin-bottom: 2rem; }
+        .cta-content::before {
+            content: ''; position: absolute; width: 300px; height: 300px; background: var(--accent);
+            filter: blur(100px); top: -150px; right: -150px; opacity: 0.3;
+        }
+
+        /* --- CONTACT --- */
+        .contact { padding: 100px 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+        .contact-info { display: grid; gap: 1.5rem; }
+        .info-card { padding: 2rem; display: flex; align-items: flex-start; gap: 1.5rem; }
+        .info-card i { color: var(--accent); }
+        .map-container { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); height: 100%; min-height: 400px; }
+        iframe { filter: invert(90%) hue-rotate(180deg); width: 100%; height: 100%; border: none; }
+
+        /* --- FOOTER --- */
+        footer { padding: 80px 0 30px; border-top: 1px solid var(--border); background: var(--surface); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-logo { font-size: 1.8rem; margin-bottom: 1.5rem; display: block; }
+        .footer-about p { color: var(--muted); margin-bottom: 2rem; }
+        .footer-links h4 { margin-bottom: 1.5rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: var(--muted); text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+        .copyright { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+
+        /* --- MOBILE --- */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .services-grid, .testimonial-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-img-container img { height: 400px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .services-grid, .testimonial-grid, .gallery-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-btns { flex-direction: column; }
+            .cta-content { padding: 3rem 1.5rem; }
+            .cta-content h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">BLUSH<span style="color:var(--accent)">.</span></a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#testimonials">Clients</a>
+                <a href="#gallery">Portfolio</a>
+                <a href="#contact">Contact</a>
+                <a href="https://wa.me/919236402195" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem;">
+                    <i data-lucide="message-circle"></i> WhatsApp
+                </a>
+            </div>
+            <button class="hamburger"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="reveal">Strategic Solutions for Your <span class="gradient-text">Business Success.</span></h1>
+                <p class="hero-tagline reveal" style="transition-delay: 0.2s;">Transforming operations with data-driven strategies and premium execution in Kanpur and beyond.</p>
+                <div class="hero-btns reveal" style="transition-delay: 0.4s;">
+                    <a href="https://wa.me/919236402195" target="_blank" class="btn btn-primary">Book Consultation <i data-lucide="arrow-right"></i></a>
+                    <a href="#services" class="btn btn-outline">Our Services</a>
+                </div>
+                <div class="hero-stats reveal" style="transition-delay: 0.6s;">
+                    <div class="hero-stat-item">
+                        <h4 data-count="4.8">0</h4>
+                        <p>Client Rating</p>
+                    </div>
+                    <div class="hero-stat-item">
+                        <h4 data-count="55">0</h4>
+                        <p>Verified Reviews</p>
+                    </div>
+                    <div class="hero-stat-item">
+                        <h4 data-count="100">0</h4>
+                        <p>Commitment</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-img-container reveal" style="transition-delay: 0.4s;">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920" alt="Modern Office">
+                <div class="hero-img-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our <span class="gradient-text">Premium Services</span></h2>
+                <p>Everything you need to scale your enterprise to the next level.</p>
+            </div>
+            <div class="services-grid">
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="target"></i></div>
+                    <h3>Strategic Business Planning</h3>
+                    <p>Long-term roadmaps designed to align your operational goals with market opportunities.</p>
+                </div>
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="bar-chart-3"></i></div>
+                    <h3>Market Performance Analysis</h3>
+                    <p>Data-driven insights into your market position and competitor benchmarking.</p>
+                </div>
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="trending-up"></i></div>
+                    <h3>Digital Growth Strategy</h3>
+                    <p>Modernizing your digital footprint to capture and convert more high-value leads.</p>
+                </div>
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>Financial Risk Assessment</h3>
+                    <p>Proactive identification and mitigation of financial threats to your business stability.</p>
+                </div>
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="award"></i></div>
+                    <h3>Corporate Brand Identity</h3>
+                    <p>Building a cohesive and professional image that resonates with your target demographic.</p>
+                </div>
+                <div class="glass service-card reveal">
+                    <div class="service-icon"><i data-lucide="settings-2"></i></div>
+                    <h3>Operational Efficiency</h3>
+                    <p>Streamlining internal processes to maximize productivity and reduce overhead costs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="reveal">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Why Partner With <span class="gradient-text">BLUSH?</span></h2>
+                <p style="color: var(--muted); margin-bottom: 1.5rem;">With over a decade of experience in the Kanpur region, BLUSH specializes in high-impact consulting that bridges the gap between traditional business values and modern technological advancements.</p>
+                <p style="color: var(--muted); margin-bottom: 2rem;">Our approach is rooted in meticulous data analysis and a deep understanding of local market dynamics, ensuring that every recommendation we make is both practical and scalable.</p>
+                
+                <div class="about-stats">
+                    <div class="glass about-stat-card">
+                        <i data-lucide="users"></i>
+                        <h3 data-count="55">0</h3>
+                        <p>Reviews</p>
+                    </div>
+                    <div class="glass about-stat-card">
+                        <i data-lucide="star"></i>
+                        <h3 data-count="4.8">0</h3>
+                        <p>Rating</p>
+                    </div>
+                    <div class="glass about-stat-card">
+                        <i data-lucide="map-pin"></i>
+                        <h3>100%</h3>
+                        <p>Local</p>
+                    </div>
+                    <div class="glass about-stat-card">
+                        <i data-lucide="clock"></i>
+                        <h3>24/7</h3>
+                        <p>Support</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/919236402195" target="_blank" class="btn btn-primary">Speak With An Expert</a>
+            </div>
+            <div class="about-img reveal">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="Office Culture">
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Trusted by <span class="gradient-text">Industry Leaders</span></h2>
+                <p>Hear from the local entrepreneurs and managers we've helped.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="glass testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The strategic planning provided by BLUSH transformed our operational workflow. Their attention to detail in Kanpur's market is unmatched."</p>
+                    <div class="author">
+                        <div class="author-info">
+                            <h4>Rajesh Khanna</h4>
+                            <p>Local Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass testimonial-card reveal" style="transition-delay: 0.2s;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Excellent digital growth strategy. We saw a significant increase in our brand visibility within just three months of implementation."</p>
+                    <div class="author">
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Digital Store Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass testimonial-card reveal" style="transition-delay: 0.4s;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Professional, data-driven, and highly effective. Their risk assessment saved us from several potential financial pitfalls."</p>
+                    <div class="author">
+                        <div class="author-info">
+                            <h4>Amit Verma</h4>
+                            <p>Corporate Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our <span class="gradient-text">Portfolio</span></h2>
+                <p>A glimpse into our professional workspace and successful projects.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=85" alt="Gallery 1">
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=85" alt="Gallery 2">
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="Gallery 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Ready to Start Your <span class="gradient-text">Growth Journey?</span></h2>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://wa.me/919236402195" target="_blank" class="btn btn-primary btn-lg">Contact via WhatsApp</a>
+                    <a href="tel:+919236402195" class="btn btn-outline btn-lg">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Get In <span class="gradient-text">Touch</span></h2>
+                <p>Visit our Kanpur studio or reach out digitally.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="glass info-card reveal">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>A 668 Awas Vikas, Hanspuram, Naubasta, Kanpur, UP 208021</p>
+                        </div>
+                    </div>
+                    <div class="glass info-card reveal">
+                        <i data-lucide="phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 92364 02195</p>
+                        </div>
+                    </div>
+                    <div class="glass info-card reveal">
+                        <i data-lucide="mail"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@blushstudio.in</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3573.578688402133!2d80.3168856!3d26.40236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c372580a80b03%3A0xc023e387f3299763!2sA%20668%2C%20Hanspuram%2C%20Naubasta%2C%20Kanpur%2C%20Uttar%20Pradesh%20208021!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo footer-logo">BLUSH<span style="color:var(--accent)">.</span></a>
+                <p>A leading strategic consulting and beauty studio located in the heart of Kanpur. We blend aesthetic excellence with business strategy.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" class="btn btn-outline" style="padding: 0.5rem;"><i data-lucide="instagram" style="width: 20px;"></i></a>
+                    <a href="#" class="btn btn-outline" style="padding: 0.5rem;"><i data-lucide="linkedin" style="width: 20px;"></i></a>
+                    <a href="#" class="btn btn-outline" style="padding: 0.5rem;"><i data-lucide="facebook" style="width: 20px;"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Business Planning</a></li>
+                    <li><a href="#services">Market Analysis</a></li>
+                    <li><a href="#services">Digital Strategy</a></li>
+                    <li><a href="#services">Financial Risk</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#testimonials">Clients</a></li>
+                    <li><a href="#contact">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                &copy; 2023 BLUSH Makeup Studio & Beauty Salon. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.onscroll = () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            animateCounters();
+            revealSections();
+        };
+
+        // Reveal Animation
+        function revealSections() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveal.getBoundingClientRect().top;
+                const revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveal.classList.add('visible');
+                }
+            });
+        }
+
+        // Counter Animation
+        let countStarted = false;
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const rect = counter.getBoundingClientRect();
+                if (rect.top < window.innerHeight && !counter.classList.contains('counted')) {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-count');
+                        const count = +counter.innerText.replace('+', '');
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = (count + inc).toFixed(target % 1 === 0 ? 0 : 1) + (target === 55 ? '+' : '');
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.innerText = target + (target === 55 ? '+' : '');
+                        }
+                    };
+                    updateCount();
+                    counter.classList.add('counted');
+                }
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Trigger on load
+        window.addEventListener('load', () => {
+            revealSections();
+            animateCounters();
+        });
+    </script>
+</body>
+</html>
